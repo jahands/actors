@@ -6,5 +6,10 @@
     "composite": true
   },
   "include": ["**/*.ts"],
-  "references": [{ "path": "../storage" }, { "path": "../alarms" }, { "path": "../sockets" }]
+  "references": [
+    { "path": "../storage" },
+    { "path": "../alarms" },
+    { "path": "../sockets" },
+    { "path": "../queue" }
+  ]
 }

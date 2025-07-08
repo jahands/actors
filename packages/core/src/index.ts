@@ -2,6 +2,7 @@ import { env, DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 import { Storage } from "../../storage/src/index";
 import { Alarms } from "../../alarms/src/index";
 import { Sockets } from "../../sockets/src/index";
+import { Queue } from "../../queue/src/index";
 import { Persist, PERSISTED_VALUES, initializePersistedProperties, persistProperty } from "./persist";
 
 export { Persist };
@@ -71,6 +72,7 @@ export abstract class Actor<E> extends DurableObject<E> {
     public storage: Storage;
     public alarms: Alarms<this>;
     public sockets: Sockets<this>;
+    public queue: Queue<this>;
 
     public __studio(_: any) {
         return this.storage.__studio(_);
@@ -156,6 +158,7 @@ export abstract class Actor<E> extends DurableObject<E> {
             this.storage = new Storage(ctx.storage);
             this.alarms = new Alarms(ctx, this);
             this.sockets = new Sockets(ctx, this);
+            this.queue = new Queue(ctx, this);
             
             // Initialize the persisted values map
             (this as any)[PERSISTED_VALUES] = new Map<string, any>();
@@ -170,6 +173,7 @@ export abstract class Actor<E> extends DurableObject<E> {
             this.storage = new Storage(undefined);
             this.alarms = new Alarms(undefined, this);  
             this.sockets = new Sockets(undefined, this);  
+            this.queue = new Queue(undefined, this);
 
             // Initialize the persisted values map
             (this as any)[PERSISTED_VALUES] = new Map<string, any>();
