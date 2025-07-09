@@ -11,7 +11,8 @@
 				"MyStorageActor",
                 "MyAlarmActor",
 				"MyDurableObject",
-				"MyLocationHintActor"
+				"MyLocationHintActor",
+				"MyQueueActor"
 			],
 			"tag": "v1"
 		}
@@ -37,6 +38,10 @@
 			{
 				"class_name": "MyLocationHintActor",
 				"name": "MyLocationHintActor"
+			},
+			{
+				"class_name": "MyQueueActor",
+				"name": "MyQueueActor"
 			}
 		]
 	},
