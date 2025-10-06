@@ -1,7 +1,7 @@
 {
-    "name": "@cloudflare/actors",
-    "version": "0.0.1-beta.6",
-    "description": "An easier way to build with Cloudflare Durable Objects",
+    "name": "@jahands/cf-actors",
+    "version": "0.0.1-beta.6-pr-33-queues",
+    "description": "TESTING FORK: An easier way to build with Cloudflare Durable Objects",
     "type": "module",
     "main": "./dist/index.js",
     "workspaces": [
